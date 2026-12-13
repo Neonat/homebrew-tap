@@ -1,0 +1,29 @@
+name: Verify Homebrew install
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Homebrew install and test
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
+    steps:
+      - name: Test the proposed formula on macOS
+        run: |
+          set -euo pipefail
+          brew tap neonat/tap
+          tap="$(brew --repo neonat/tap)"
+          git -C "$tap" fetch --depth=1 origin "$GITHUB_SHA"
+          git -C "$tap" switch --detach "$GITHUB_SHA"
+          test "$(git -C "$tap" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew install --keep-tmp neonat/tap/cleanupcrew
+          brew test --keep-tmp neonat/tap/cleanupcrew
