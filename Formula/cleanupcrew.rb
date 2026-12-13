@@ -1,15 +1,10 @@
 class Cleanupcrew < Formula
   desc "Preview and organise downloads with personal rules in a native Mac app"
   homepage "https://github.com/Neonat/cleanupcrew"
-  url "https://github.com/Neonat/cleanupcrew/archive/4114ea6928bcba4a7dae4a647fc5825d170378be.tar.gz"
-  version "1.1.2"
-  sha256 "7ce97f04a200578bde4e2c43c5182e80d88ac5e375c22046dcdf729f0fc6a206"
+  url "https://github.com/Neonat/cleanupcrew/archive/32ad4e1327b53f7d7053b16d3905f83a9fcb5c93.tar.gz"
+  version "1.2.0"
+  sha256 "bd8c6b76a23f3c5c182eff9700c85ea77c1f664e19bbb04330e7e914a150dafc"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/Neonat/homebrew-tap/releases/download/cleanupcrew-1.1.2"
-    sha256 cellar: :any_skip_relocation, all: "53d61387d327e356fa6a53f54a36b1336a33710e32f1e56330b1b3f273aa05b6"
-  end
 
   depends_on macos: :sonoma
 
@@ -72,6 +67,7 @@ class Cleanupcrew < Formula
     <<~EOS
       Run cleanupcrew to open the app or cleanupcrew --reveal to show it in Finder.
       Your Mac compiles and signs this copy locally. Use Preview Sort before moving files.
+      Choose Export Redacted for a counts-only CSV without names or paths.
     EOS
   end
 
