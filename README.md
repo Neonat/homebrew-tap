@@ -11,7 +11,7 @@ brew install neonat/tap/cleanupcrew
 cleanupcrew
 ```
 
-The [formula](Formula/cleanupcrew.rb) pins the source and verifies a SHA-256 checksum. The portable Homebrew package contains Swift source, scripts and package metadata. Your Mac compiles and signs the app during installation. No Apple Developer Program membership is needed. This local build has no Apple notarisation ticket.
+The [formula](Formula/cleanupcrew.rb) pins the source and verifies a SHA-256 checksum. The portable Homebrew package contains Swift source, the app icon, scripts and package metadata. Your Mac compiles and signs the app during installation. No Apple Developer Program membership is needed. This local build has no Apple notarisation ticket.
 
 Use `cleanupcrew --reveal` to find the app in Finder. Run `cleanupcrew --version` to check the installed version or `cleanupcrew --verify` to verify the local signature and bundle without launching it.
 
@@ -21,4 +21,4 @@ Read the project's [privacy and security notes](https://github.com/Neonat/cleanu
 
 ## Maintaining the package
 
-Update the formula's version, pinned Git commit and source checksum. Run the manual **Package Cleanup Crew source** workflow. Check the archive against the pinned source, inspect the generated scripts and test a fresh install on a Mac. Publish the reviewed source archive on this tap's GitHub Releases and update the formula's portable package URL and checksum. Each version needs a unique archive URL. Never upload a locally compiled app as the Homebrew source package.
+On a release branch, update the formula's version, pinned Git commit and source checksum. Omit the previous version's bottle block for the build. Run the manual **Package Cleanup Crew source** workflow on that branch. Check the archive and icon against the pinned source, inspect the generated scripts and test a fresh install on a Mac. Publish the reviewed source archive on this tap's GitHub Releases, add its unique URL and checksum to the formula, then merge the branch. Never upload a locally compiled app as the Homebrew source package.

@@ -1,21 +1,17 @@
 class Cleanupcrew < Formula
   desc "Preview and organise downloads with personal rules in a native Mac app"
   homepage "https://github.com/Neonat/cleanupcrew"
-  url "https://github.com/Neonat/cleanupcrew/archive/4b27e1d66f30e3a98c837499644f78ba335a87f7.tar.gz"
-  version "1.1.1"
-  sha256 "6e7f69ecb84575535970d1812bb31d98ebaa01e476a612c6b16641b0c38069f3"
+  url "https://github.com/Neonat/cleanupcrew/archive/4114ea6928bcba4a7dae4a647fc5825d170378be.tar.gz"
+  version "1.1.2"
+  sha256 "7ce97f04a200578bde4e2c43c5182e80d88ac5e375c22046dcdf729f0fc6a206"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/Neonat/homebrew-tap/releases/download/cleanupcrew-1.1.1"
-    sha256 cellar: :any_skip_relocation, all: "bb12a8172c04c8493dba0243f7086e366632a282995b42907f288ac4dfccfb2a"
-  end
 
   depends_on macos: :sonoma
 
   # The portable package contains only source and scripts. Each Mac builds its own executable.
   def install
     libexec.install "Package.swift", "LICENSE", "Sources", "Tests"
+    (libexec/"Resources").install "Resources/AppIcon.icns"
     (libexec/"Scripts").install "Scripts/bundle-app.sh", "Scripts/verify-app.sh"
     (libexec/"build-local").write <<~'SH'
       #!/bin/bash
@@ -77,6 +73,7 @@ class Cleanupcrew < Formula
   test do
     app = libexec/"cleanupcrew.app"
     assert_predicate app/"Contents/MacOS/cleanupcrew", :executable?
+    system "/usr/bin/cmp", libexec/"Resources/AppIcon.icns", app/"Contents/Resources/AppIcon.icns"
     assert_equal version.to_s, shell_output("#{bin}/cleanupcrew --version").strip
     assert_match "Usage: cleanupcrew", shell_output("#{bin}/cleanupcrew --help")
     system bin/"cleanupcrew", "--verify"
