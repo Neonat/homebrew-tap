@@ -6,6 +6,11 @@ class Cleanupcrew < Formula
   sha256 "7ce97f04a200578bde4e2c43c5182e80d88ac5e375c22046dcdf729f0fc6a206"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/Neonat/homebrew-tap/releases/download/cleanupcrew-1.1.2"
+    sha256 cellar: :any_skip_relocation, all: "53d61387d327e356fa6a53f54a36b1336a33710e32f1e56330b1b3f273aa05b6"
+  end
+
   depends_on macos: :sonoma
 
   # The portable package contains only source and scripts. Each Mac builds its own executable.
