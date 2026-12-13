@@ -25,6 +25,7 @@ class Cleanupcrew < Formula
       # Homebrew sandboxes this step. Match its Swift helper to avoid a nested SwiftPM sandbox.
       swift build --disable-sandbox -c release --product cleanupcrew --disable-local-rpath \
         --scratch-path "$stage/work" --cache-path "$stage/cache" \
+        --config-path "$stage/config" --security-path "$stage/security" \
         -Xswiftc -debug-prefix-map -Xswiftc "$PWD=."
       Scripts/bundle-app.sh "$stage/work/release/cleanupcrew" "$stage/cleanupcrew.app"
       mv -n "$stage/cleanupcrew.app" .
@@ -35,8 +36,9 @@ class Cleanupcrew < Formula
     (bin/"cleanupcrew").write <<~'SH'
       #!/bin/sh
       set -e
-      app="$(/usr/bin/dirname "$(/bin/realpath "$0")")/../libexec/cleanupcrew.app"
-      usage="Usage: cleanupcrew [--version | --reveal | --help]"
+      libexec="$(/bin/realpath "$(/usr/bin/dirname "$(/bin/realpath "$0")")/../libexec")"
+      app="$libexec/cleanupcrew.app"
+      usage="Usage: cleanupcrew [--version | --verify | --reveal | --help]"
       if [ "$#" -gt 1 ]; then
         echo "$usage" >&2
         exit 2
@@ -48,6 +50,7 @@ class Cleanupcrew < Formula
       case "$1" in
         "") exec /usr/bin/open "$app" ;;
         --reveal) exec /usr/bin/open -R "$app" ;;
+        --verify) exec "$libexec/Scripts/verify-app.sh" --local "$app" ;;
         --version) exec /usr/bin/plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist" ;;
         --help|-h) echo "$usage" ;;
         *) echo "$usage" >&2; exit 2 ;;
@@ -71,6 +74,6 @@ class Cleanupcrew < Formula
     assert_predicate app/"Contents/MacOS/cleanupcrew", :executable?
     assert_equal version.to_s, shell_output("#{bin}/cleanupcrew --version").strip
     assert_match "Usage: cleanupcrew", shell_output("#{bin}/cleanupcrew --help")
-    system libexec/"Scripts/verify-app.sh", "--local", app
+    system bin/"cleanupcrew", "--verify"
   end
 end

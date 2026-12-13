@@ -13,7 +13,7 @@ cleanupcrew
 
 The [formula](Formula/cleanupcrew.rb) pins the source and verifies a SHA-256 checksum. The portable Homebrew package contains Swift source, scripts and package metadata. Your Mac compiles and signs the app during installation. No Apple Developer Program membership is needed. This local build has no Apple notarisation ticket.
 
-Use `cleanupcrew --reveal` to find the app in Finder. Run `cleanupcrew --version` to check the installed version or `brew test neonat/tap/cleanupcrew` to verify the bundle without launching it.
+Use `cleanupcrew --reveal` to find the app in Finder. Run `cleanupcrew --version` to check the installed version or `cleanupcrew --verify` to verify the local signature and bundle without launching it.
 
 To update, quit Cleanup Crew and run `brew update` followed by `brew upgrade neonat/tap/cleanupcrew`. If a local build is interrupted, check `swift --version` and run `brew postinstall neonat/tap/cleanupcrew` to finish installation.
 
