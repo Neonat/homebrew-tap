@@ -1,0 +1,50 @@
+name: Package Cleanup Crew source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
+    steps:
+      - name: Package the reviewed tap revision
+        run: |
+          set -euo pipefail
+          brew tap neonat/tap
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          test "$(git -C "$(brew --repo neonat/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew install --keep-tmp --build-bottle neonat/tap/cleanupcrew
+          brew bottle --no-rebuild --json neonat/tap/cleanupcrew
+      - name: Check that the portable package contains no native binaries
+        run: |
+          set -euo pipefail
+          mkdir inspection package
+          archive=(cleanupcrew--*.bottle.tar.gz)
+          test "${#archive[@]}" = 1
+          tar -xzf "$archive" -C inspection
+          test -f inspection/cleanupcrew/*/libexec/Package.swift
+          test -z "$(find inspection \( -name '*.app' -o -type l \) -print)"
+          find inspection -type f -exec file -b {} + > types.txt
+          if grep -E 'Mach-O|ELF|PE32' types.txt; then exit 1; fi
+          version="$(basename "$(dirname "$(echo inspection/cleanupcrew/*/libexec)")")"
+          cp "$archive" "package/cleanupcrew-$version.all.bottle.tar.gz"
+          shasum -a 256 package/*.tar.gz
+      - name: Save source package for maintainer review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cleanupcrew-source
+          path: package/*.tar.gz
+          if-no-files-found: error
+      - name: Build the app locally and check the version and signature
+        run: |
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew postinstall neonat/tap/cleanupcrew
+          brew test --keep-tmp neonat/tap/cleanupcrew

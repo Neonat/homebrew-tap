@@ -1,0 +1,24 @@
+# Neonat Homebrew tap
+
+[Cleanup Crew](https://github.com/Neonat/cleanupcrew) is a native Mac app for previewing and organising Downloads.
+
+## Install Cleanup Crew
+
+Use a current [Homebrew](https://brew.sh/) installation on macOS 14 or later with Swift 6 from Xcode or its Command Line Tools.
+
+```sh
+brew install neonat/tap/cleanupcrew
+cleanupcrew
+```
+
+The [formula](Formula/cleanupcrew.rb) pins the source and verifies a SHA-256 checksum. The portable Homebrew package contains Swift source, scripts and package metadata. Your Mac compiles and signs the app during installation. No Apple Developer Program membership is needed. This local build has no Apple notarisation ticket.
+
+Use `cleanupcrew --reveal` to find the app in Finder. Run `cleanupcrew --version` to check the installed version or `brew test neonat/tap/cleanupcrew` to verify the bundle without launching it.
+
+To update, quit Cleanup Crew and run `brew update` followed by `brew upgrade neonat/tap/cleanupcrew`. If a local build is interrupted, check `swift --version` and run `brew postinstall neonat/tap/cleanupcrew` to finish installation.
+
+Read the project's [privacy and security notes](https://github.com/Neonat/cleanupcrew/blob/main/SECURITY.md) before choosing a folder. Only use folders you control.
+
+## Maintaining the package
+
+Update the formula's version, pinned Git commit and source checksum. Run the manual **Package Cleanup Crew source** workflow. Check the archive against the pinned source, inspect the generated scripts and test a fresh install on a Mac. Publish the reviewed source archive on this tap's GitHub Releases and update the formula's portable package URL and checksum. Each version needs a unique archive URL. Never upload a locally compiled app as the Homebrew source package.
