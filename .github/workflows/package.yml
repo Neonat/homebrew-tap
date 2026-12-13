@@ -31,10 +31,12 @@ jobs:
           test "${#archive[@]}" = 1
           tar -xzf "$archive" -C inspection
           test -f inspection/cleanupcrew/*/libexec/Package.swift
+          test -f inspection/cleanupcrew/*/libexec/Tests/CleanupCrewTests/FileSafetyTests.swift
           test -z "$(find inspection \( -name '*.app' -o -type l \) -print)"
           find inspection -type f -exec file -b {} + > types.txt
           if grep -E 'Mach-O|ELF|PE32' types.txt; then exit 1; fi
-          version="$(basename "$(dirname "$(echo inspection/cleanupcrew/*/libexec)")")"
+          directories=(inspection/cleanupcrew/*)
+          version="$(basename "${directories[0]}")"
           cp "$archive" "package/cleanupcrew-$version.all.bottle.tar.gz"
           shasum -a 256 package/*.tar.gz
       - name: Save source package for maintainer review

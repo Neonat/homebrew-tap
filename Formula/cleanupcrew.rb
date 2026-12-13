@@ -10,7 +10,7 @@ class Cleanupcrew < Formula
 
   # The portable package contains only source and scripts. Each Mac builds its own executable.
   def install
-    libexec.install "Package.swift", "LICENSE", "Sources"
+    libexec.install "Package.swift", "LICENSE", "Sources", "Tests"
     (libexec/"Scripts").install "Scripts/bundle-app.sh", "Scripts/verify-app.sh"
     (libexec/"build-local").write <<~'SH'
       #!/bin/bash
@@ -35,7 +35,7 @@ class Cleanupcrew < Formula
     (bin/"cleanupcrew").write <<~'SH'
       #!/bin/sh
       set -e
-      app="$(dirname "$(/usr/bin/realpath "$0")")/../libexec/cleanupcrew.app"
+      app="$(/usr/bin/dirname "$(/bin/realpath "$0")")/../libexec/cleanupcrew.app"
       usage="Usage: cleanupcrew [--version | --reveal | --help]"
       if [ "$#" -gt 1 ]; then
         echo "$usage" >&2
